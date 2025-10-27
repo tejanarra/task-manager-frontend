@@ -1,0 +1,152 @@
+/* =========================================================
+   GLOBAL THEME VARIABLE SYSTEM
+   Light & Dark Mode
+========================================================= */
+
+/* Light Theme */
+:root {
+  /* Text */
+  --color-text-primary: #000000;
+  --color-text-secondary: #555555;
+  --color-text-placeholder: #6c757d;
+
+  /* Links */
+  --color-text-link: #000000;
+  --color-text-link-hover: #000000;
+
+  /* Background */
+  --color-background: #ffffff;
+  --color-background-secondary: rgba(255, 255, 255, 0.43);
+  --color-background-placeholder: #f0f0f0;
+
+  /* Borders */
+  --color-border: #dddddd;
+  --color-border-dark: #000000;
+  --color-border-light: #e0e0e0;
+  --color-border-lighter: #f8f8f8;
+
+  /* Buttons */
+  --color-button-bg: #000000;
+  --color-button-text: #ffffff;
+  --color-button-hover-text: #ffffff;
+  --color-button-hover-bg: #424242;
+
+  /* Avatar / Profile */
+  --color-placeholder-avatar: #6c757d;
+
+  /* Navbar + Profile EXACT mapping */
+  --color-nav-link: var(--color-text-primary);
+  --color-nav-link-active: var(--color-text-primary);
+  --color-avatar-border: var(--color-text-primary);
+  --color-profile-placeholder-bg: var(--color-placeholder-avatar);
+  --color-dropdown-shadow: rgba(0, 0, 0, 0.12);
+
+  /* Forms */
+  --form-background: #ffffff;
+  --form-text: #000000;
+  --form-border: var(--color-border);
+  --form-placeholder: #6c757d;
+
+  /* Overlay (backdrops) */
+  --overlay: rgba(0, 0, 0, 0.3);
+}
+
+/* Dark Theme */
+body.dark {
+  /* Text */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #aaaaaa;
+  --color-text-placeholder: #cdd1d5;
+
+  /* Links */
+  --color-text-link: #ffffff;
+  --color-text-link-hover: #ffffff;
+
+  /* Background */
+  --color-background: #000000;
+  --color-background-secondary: rgba(0, 0, 0, 0.9);
+  --color-background-placeholder: #333333;
+
+  /* Borders */
+  --color-border: #555555;
+  --color-border-dark: #ffffff;
+  --color-border-light: #666666;
+  --color-border-lighter: #777777;
+
+  /* Buttons */
+  --color-button-bg: #ffffff;
+  --color-button-text: #000000;
+  --color-button-hover-text: #000000;
+  --color-button-hover-bg: #c4bdbd;
+
+  /* Avatar / Profile */
+  --color-placeholder-avatar: #6c757d;
+  --color-avatar-border: var(--color-text-primary);
+  --color-dropdown-shadow: rgba(255, 255, 255, 0.15);
+
+  /* Form */
+  --form-background: #2c2c2c;
+  --form-text: #ffffff;
+  --form-border: var(--color-border);
+  --form-placeholder: #6c757d;
+
+  /* Overlay */
+  --overlay: rgba(255, 255, 255, 0.3);
+}
+
+
+/* =========================================================
+   GLOBAL ELEMENT NORMALIZATION + TRANSITIONS
+========================================================= */
+
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    color 0.3s ease, box-shadow 0.3s ease;
+  font-family: "Poppins", sans-serif;
+}
+
+
+/* =========================================================
+   APP LAYOUT FOUNDATION
+========================================================= */
+
+.app-container {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex-grow: 1;
+  margin-top: 70px; /* accounting for fixed navbar */
+}
+
+
+/* =========================================================
+   FORMS — Unified Input & Placeholder Styling
+========================================================= */
+
+.form-control,
+.form-select {
+  background-color: var(--form-background);
+  color: var(--form-text);
+  border: 2px solid var(--form-border);
+  border-radius: 6px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-border-dark);
+  background-color: var(--form-background);
+  color: var(--form-text);
+  box-shadow: none;
+}
+
+/* Placeholder */
+.form-control::placeholder,
+.form-select::placeholder {
+  color: var(--color-text-placeholder);
+  opacity: 1;
+}
